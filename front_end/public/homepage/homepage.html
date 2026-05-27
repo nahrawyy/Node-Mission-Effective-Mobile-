@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Dashboard</title>
+
+  <base href="/public/homepage/">
+  <link rel="stylesheet" href="color.css">
+  <link rel="stylesheet" href="homepage_style.css">
+  <link rel="stylesheet" href="profileStyle.css">
+  <link rel="stylesheet" href="message.css">
+  <link rel="stylesheet" href="modalStyles.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo">Effective Mobile RU</div>
+    <div class="profile-section">
+      <img src="default.png" id="sidebarUserImg" class="user_avatar">
+      <span class="userfirstName" id="userfirstName">Ahmed</span>
+    </div>
+    <div class="nav-menu">
+      <button class="nav-btn btn-home" id="btn_home"><i class="fa-solid fa-house"></i> <span data-i18n="homeBtn">Home</span></button>
+      <button class="nav-btn btn-messages"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="messagesBtn">Messages</span></button>
+      <button class="nav-btn btn-notifications"><i class="fa-solid fa-heart"></i> <span data-i18n="notificationsBtn">Notifications</span></button>
+      <button class="nav-btn create-trigger"><i class="fa-solid fa-square-plus"></i> <span data-i18n="createBtn">Create</span></button>
+      <button class="nav-btn btn-settings"><i class="fa-solid fa-gear"></i> <span data-i18n="settingsBtn">Settings</span></button>
+      <button class="nav-btn logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logoutBtn">Logout</span></button>
+    </div>
+  </div>
+
+  <div class="main-wrapper">
+    <header class="top-bar">
+      <div class="controls-container">
+        <div class="language-switch">
+          <button class="btn-control js-lang-en" data-i18n="enBtn">EN</button>
+          <button class="btn-control js-lang-ru" data-i18n="ruBtn">RU</button>
+        </div>
+        <input type="text" id="home-user-search" class="msg-user-search" placeholder="ابحث عن مستخدم للمراسلة..." autocomplete="off" data-i18n-plh="searchUserPlaceholder">
+        <div id="home-search-results" class="search-results-dropdown hidden"></div>
+        <div class="theme-controls">
+          <button class="btn-control js-light-mode" data-i18n="lightBtn">Light</button>
+          <button class="btn-control js-dark-mode" data-i18n="darkBtn">Dark</button>
+        </div>
+      </div>
+    </header>
+
+
+    <div class="content-area">
+
+      <div id="universal-modal" class="p-modal-overlay">
+        <div class="p-modal-wrapper">
+          <div class="p-modal-header">
+            <h3 id="modal-title" data-i18n="settingsTitle">Settings</h3>
+            <button id="notifBtn-close" class="p-modal-close-btn"></button>
+          </div>
+          <div id="modal-body" class="p-modal-main-body">
+            <!-- المحتوى المحقون -->
+          </div>
+        </div>
+      </div>
+
+
+      <!---------------------------------  Admin_Part  --------------------------------------->
+
+      <div id="section-Admin-Dashboard" class="content-section section-admin">
+        <div id="admin-sidebar-col" class="admin-column_1"></div>
+    
+        <div id="admin-main-col" class="admin-column_2">
+          <div id="admin-sub-nav" class="admin-sub-nav"></div>
+
+
+          <input type="text" id="admin-user-search" class="msg-user-search" placeholder="ابحث عن مستخدم للمراسلة..." autocomplete="off" data-i18n-plh="searchUserPlaceholder">
+          <div id="admin-search-results" class="admin-results-dropdown hidden"></div>
+
+
+          <div id="admin-sub-content" class="admin-sub-content"></div>
+        </div>
+      </div>
+
+      <!-- -----------------------   Profile Section (Hidden by default in SPA) -------------------------------- -->
+      <div id="section-profile" class="content-section section-profile">
+        <div class="container">  
+          <!-- Header: يحتوي على الصورة والمعلومات الأساسية -->
+          <header class="profile-header">
+            <div class="profile-pic-container">
+              <img id="p-avatar" class="UserAvatar" src="default.png" alt="User Avatar">
+
+
+              <button class="expand-btn btn-bio">
+                <i class="fa-solid fa-user-gear"></i>
+                <span class="btn-text" data-i18n="bioSettings">Account Bio</span>
+              </button>
+
+              
+              <div id="profile-actions" class="profile-actions">
+                <button class="btn-notifications expand-btn">
+                  <i class="fa-solid fa-bell"></i>
+                  <span class="btn-text" data-i18n="notificationsSettings">Notifications</span>
+                </button>
+                
+                <button class="btn-security expand-btn">
+                  <i class="fa-solid fa-shield"></i>
+                  <span class="btn-text" data-i18n="privacySettings">Privacy</span>
+                </button>
+              </div>
+
+              
+            </div>
+
+            <div class="profile-details">
+              <div class="profile-top-row">
+                <h1 id="p-full-name">Full Name</h1>
+                <h2 id="p-username">username_loading</h2>                
+              </div>
+
+              <div class="profile-stats">
+                <span><strong id="p-posts-count">0</strong> <span data-i18n="posts">posts</span></span>
+                <span><strong id="p-followers-count">0</strong> <span data-i18n="followers">followers</span></span>
+                <span><strong id="p-following-count">0</strong> <span data-i18n="following">following</span></span>
+              </div>
+
+              <div class="profile-bio">
+                
+                <p id="p-bio-text" data-i18n="bioPlaceholder">Your Bio will Apear here</p>
+              </div>
+            </div>
+          </header>
+
+          <!-- Tabs: للتبديل بين المنشورات، الفيديوهات، إلخ (اختياري) -->
+          <div class="profile-tabs">
+            <div class="tab-item active">
+              <i class="fa-solid fa-grid-3x3"></i> <span data-i18n="postsTab">POSTS</span>
+            </div>
+
+            <div class="view-options">
+              <i id="grid-view-btn" class="fa-solid fa-grip"></i>
+              <i id="list-view-btn" class="fa-solid fa-bars"></i>
+            </div>
+          </div>
+
+          <!-- Grid: شبكة الصور -->
+          <div class="profile-grid" id="p-grid">
+            <!-- هنا سيتم توليد الصور ديناميكياً -->
+            <!-- مثال لشكل الصورة الواحدة -->
+            <div class="grid-placeholder"></div>
+            <div class="grid-placeholder"></div>
+            <div class="grid-placeholder"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="section-home" class="content-section">
+        <div id="news-feed" class="news-feed">
+         
+        </div>  
+      </div>
+
+
+      <!---------------------------------------------- Messages-Section ---------------------------------------->
+      
+      <div id="section-messages" class="content-section" style="display: none;">
+        <aside class="msg-sidebar">
+          <div class="msg-search-box">
+            <input type="text" id="msg-user-search" class="msg-user-search" placeholder="ابحث عن مستخدم للمراسلة..." autocomplete="off" data-i18n-plh="searchPlaceholder">
+            <div id="msg-search-results" class="search-results-dropdown hidden"></div>
+          </div>
+          <div id="msg-conversations-list" class="conversations-list"></div>
+        </aside>
+      
+        <main class="msg-chat-area" id="msg-chat-area">
+          <div id="msg-empty-state" class="chat-empty-state">
+            <div class="empty-icon">
+              <i class="fa-regular fa-comment-dots"></i>
+            </div>
+            <h3 data-i18n="emptyChat">اختر محادثة لبدء المراسلة الفورية</h3>
+            <p data-i18n="emptyChatDesc">يمكنك البحث عن زملائك من شريط البحث الجانبي.</p>
+          </div>
+      
+          <div id="msg-active-chat" class="active-chat-box hidden">
+            <header class="chat-header">
+              <div class="chat-partner-info">
+                <div class="partner-avatar" id="chat-header-avatar"></div>
+                <span class="partner-name" id="chat-header-name">اسم المستخدم</span>
+              </div>
+            </header>
+      
+            <div class="chat-messages-body" id="chat-messages-body">
+              <button id="msg-load-more-btn" class="load-more-btn hidden" data-i18n="loadMore">تحميل الرسائل السابقة</button>
+              <div id="messages-log">
+              </div>
+            </div>
+      
+            <footer class="chat-footer">
+              <form id="msg-send-form" onsubmit="event.preventDefault();">
+                <input type="text" id="msg-input-field" placeholder="اكتب رسالتك هنا..." required autocomplete="off" data-i18n-plh="typeMessage">
+                <button type="submit" id="msg-send-btn">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M2,21L23,12L2,3V10L17,12L2,14V21Z"/></svg>
+                </button>
+              </form>
+            </footer>
+          </div>
+        </main>
+      </div>
+
+
+      <!-- /////////////////////////============ notifications part ===================////////////////////////// -->
+      <div id="section-notifications" class="content-section" style="display: none;">
+
+        <button id="btn-refresh-notify" class="btn-refresh-notify expand-btn">
+          <i class="fa-solid fa-refresh"></i>
+          <span class="btn-text" data-i18n="refresh">refresh</span>
+        </button>
+
+        <div id="notifications-area" class="notifications-area">
+
+        </div>
+
+      </div>
+
+
+      <!-- /////////////////////////============ Users Pages ===================////////////////////////// -->
+      
+      <div id="section-UsersPages" class="content-section" style="display: none;">
+        <div class="container">
+      
+          <!-- Modal موحد للإعدادات والتعديل -->
+          <div id="universal-modal" class="p-modal-overlay">
+            <div class="p-modal-wrapper">
+              <div class="p-modal-header">
+                <h3 id="modal-title">Settings</h3>
+                <button id="notifBtn-close" class="p-modal-close-btn"></button>
+              </div>
+              <div id="modal-body" class="p-modal-main-body">
+                <!-- المحتوى المحقون ديناميكياً -->
+              </div>
+            </div>
+          </div>
+          
+          <header class="profile-header">
+            <div class="profile-pic-container">
+              <img id="t-p-avatar" class="UserAvatar" src="default.png" alt="User Avatar">
+              
+              <!-- زر الأمان المعدل -->
+              <button id="t-btn-message-user" class="expand-btn btn-message">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span class="btn-text" data-i18n="message">Message</span>
+              </button>
+
+              <!-- الأزرار المعدلة (Buttons Changed) -->
+              <div id="t-profile-actions" class="profile-actions">
+                <!-- زر إضافة صديق / طلب صداقة -->
+                <button id="t-btn-add-friend" class="btn-add-friend expand-btn">
+                  <i class="fa-solid fa-user-plus"></i>
+                  <span class="btn-text" data-i18n="follow">follow</span>
+                </button>
+                
+                <!-- زر الحظر -->
+                <button id="t-btn-block-user" class="btn-block-user expand-btn">
+                  <i class="fa-solid fa-user-slash"></i>
+                  <span class="btn-text" data-i18n="block">Block</span>
+                </button>
+              </div>
+            </div>
+      
+            <div class="profile-details">
+              <div class="profile-top-row">
+                <h1 id="t-p-full-name">Full Name</h1>
+                <h2 id="t-p-username">username_loading</h2>
+              </div>
+      
+              <div class="profile-stats">
+                <span><strong id="t-p-posts-count">0</strong> <span data-i18n="posts">posts</span></span>
+                <span><strong id="t-p-followers-count">0</strong> <span data-i18n="followers">followers</span></span>
+                <span><strong id="t-p-following-count">0</strong> <span data-i18n="following">following</span></span>
+              </div>
+      
+              <div class="profile-bio">
+                
+                
+                <div id="t-p-bio-text" data-i18n="bioPlaceholder">Your Bio will appear here...</div>
+              </div>
+            </div>
+          </header>
+      
+          <div class="profile-tabs">
+            <div class="tab-item active">
+              <i class="fa-solid fa-grid-3x3"></i> <span data-i18n="postsTab">POSTS</span>
+            </div>
+      
+            <div class="view-options">
+              <i id="t-grid-view-btn" class="fa-solid fa-grip"></i>
+              <i id="t-list-view-btn" class="fa-solid fa-bars"></i>
+            </div>
+          </div>
+      
+          <!-- شبكة الصور (Grid) -->
+          <div class="profile-grid" id="t-p-grid">
+            <div class="grid-placeholder"></div>
+            <div class="grid-placeholder"></div>
+            <div class="grid-placeholder"></div>
+          </div>
+      
+        </div>
+      </div>
+      
+      <!-- /////////////////////////============ Create Post ===================////////////////////////// -->
+
+      <div id="section-create" class="content-section" style="display: none;">
+        <div class="create-post-container">
+          <div class="simple-create-card">
+            <div class="modal-header">
+              <h3 class="create-post-head" data-i18n="createPost">Create Post</h3>
+              <button class="close-modal" id="close-modal"></button>  
+            </div>
+        
+            <div class="modal-content">
+              <div class="photo-area" onclick="document.getElementById('postImageInput').click()">
+                <input type="file" id="postImageInput" accept="image/*" hidden>
+                <img id="postImagePreview" src="" style="display: none;">
+                <div id="uploadHint">
+                  <i class="fa-solid fa-plus"></i>
+                  <p data-i18n="addPhoto">Add Photo</p>
+                </div>
+              </div>
+        
+              <div class="details-area">
+                <div class="user-row">
+                  <img src="default.png" class="mini-avatar" id="createPostUserImg">
+                  <span id="createPostUserName">Samer</span>
+                </div>
+                
+                <textarea id="postCaption" placeholder="Write a caption..." data-i18n-plh="writeCaption"></textarea>
+                 
+                <div class="extra-options">
+                  <div class="option-item">
+                    <span data-i18n="hideLikes">Hide Likes</span>
+                    <input type="checkbox" id="hideLikes">
+                  </div>
+                  <div class="option-item">
+                    <span data-i18n="blockComments">Block Comments</span>
+                    <input type="checkbox" id="blockComments">
+                  </div>
+                </div>
+                <button id="submitPostBtn" class="share-link" data-i18n="share">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>  
+      </div>
+      
+
+      <!-- ============================================ Settings Section ========================================== -->
+      <div id="section-settings" class="content-section" style="display: none;">
+
+        <div class="errorSettings" id="errorSettings">
+          <div class="minimal-error-content">
+            <i class="fas fa-lock security-accent-icon"></i>
+            <p class="security-notice-text" data-i18n="securityCheckDesc">You need password to edit the settings</p>
+          </div>
+        </div>
+
+
+        <div class="settings-wrapper" id="settings-wrapper" >
+          <h2 class="settings-title" data-i18n="settingsTitle"><i class="fa-solid fa-gear"></i> Account Settings</h2>
+
+          <hr class="settings-divider">
+
+          <form id="form-change-settings" class="settings-form">
+            
+            <div class="profile-image-section">
+              <div class="image-changer-container">
+                <img id="settings-avatar" src="/default-avatar.png" alt="Profile Picture">
+                <label for="avatar-input" class="avatar-edit-btn">
+                  <i class="fa-solid fa-pen"></i>
+                </label>
+                <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+              </div>
+              
+              <div class="profile-info-text">
+                <h4 id="text-fullname" class="user-name-display">Ahmed Elnahrawy</h4>
+                <span id="text-username" class="user-username-display">@ahmed_Elnahrawy_90</span>
+                <span id="text-email" class="user-email-display">ahmed.elnahrawy.dev@email.com</span>
+              </div>
+            </div>
+      
+            <hr class="settings-divider">
+      
+            <div class="form-group">
+              <label for="settings-firstName" data-i18n="firstName">First Name</label>
+              <input type="text" id="settings-firstName" required placeholder="FirstName" data-i18n-plh="firstName">
+            </div>
+      
+            <div class="form-group">
+              <label for="settings-lastName" data-i18n="lastName">Last Name</label>
+              <input type="text" id="settings-lastName" required placeholder="LastName" data-i18n-plh="lastName">
+            </div>
+      
+            <div class="form-group">
+              <label for="settings-birthDate" data-i18n="birthDate"><i class="fa-solid fa-calendar-days"></i> Birth Date</label>
+              <input type="date" id="settings-birthDate">
+            </div>
+      
+            <div class="form-group">
+              <label data-i18n="securityCredentials"><i class="fa-solid fa-lock"></i> Security & Credentials</label>
+              <button type="button" id="open-change-password-btn" class="modern-submit-btn" >
+                <i class="fa-solid fa-key"></i>
+                <span data-i18n="changePassword">Change Password</span>
+              </button>
+            </div>
+      
+            <div class="settings-actions">
+              <button type="submit" class="modern-submit-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span data-i18n="saveChanges">save changes</span>
+              </button>
+            </div>
+      
+          </form>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+
+
+
+
+
+  <script src="langChanger.js"></script> 
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="homepage_style.js"></script> 
+  <script src="/back_end/home_logic.js"></script>
+  <script src="/back_end/modal_logics.js"></script>
+  <script src="modalContents.js"></script>
+  <script src="/back_end/block_logic.js"></script>
+  <script src="admin_dashboard.js"></script>
+
+  
+  
+  <script src="messages.js"></script>
+  
+</body>
+</html>

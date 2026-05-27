@@ -1,0 +1,924 @@
+/* ======================== الألوان والهوية البصرية الموحدة ======================== */
+@import url('color.css');
+
+
+#section-Admin-Dashboard{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  height: 80vh;
+}
+
+.admin-column_1 {
+  background:var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+
+.admin-column_2 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background:var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  width: 30%;
+  max-height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.admin-results-dropdown {
+  /* 1. نجعله يلتصق في مكانه الطبيعي تماماً */
+  position: relative; 
+  
+  /* 2. الخدعة السحرية: الطول صفر لكي لا يرى المتصفح له حجماً يدفعه لأسفل */
+  height: 0;
+  overflow: visible; /* نضمن أن المحتوى يطير ويظهر خارج الحدود الصفرية */
+  
+  /* 3. باقي التنسيقات المعتمدة على الـ Roots كالمعتاد */
+  z-index: 999;
+  background: var(--main-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px var(--box-shadow);
+}
+
+/* عنصر المستخدم داخل نتائج البحث */
+.admin-results-dropdown .search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--main-bg);
+  border-radius: 12px;
+}
+
+/* تأثير التمرير فوق العنصر */
+.admin-results-dropdown .search-item:hover {
+  background: var(--control-group-bg);
+}
+
+/* تخصيص مظهر اسم المستخدم المحمي */
+.admin-results-dropdown .search-item-username {
+  font-size: 13px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* إخفاء القائمة المنسدلة */
+.admin-results-dropdown.hidden {
+  display: none !important;
+}
+
+/* تخصيص شريط التمرير الداخلي للـ Dropdown برفق بالاعتماد على الـ Roots */
+.admin-results-dropdown::-webkit-scrollbar {
+  width: 5px;
+}
+.admin-results-dropdown::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 10px;
+}
+
+
+.admin-column_1::-webkit-scrollbar {
+  width: 6px; /* عرض نحيف جداً وأنيق */
+}
+
+/* 2. خلفية المجرى الذي يتحرك فيه الشريط (Track) */
+.admin-column_1::-webkit-scrollbar-track {
+  background: transparent; /* جعله شفافاً ليتماشى مع الخلفية المودرن */
+  border-radius: 16px;
+  margin: 15px 0;
+}
+
+/* 3. الجزء المتحرك الذي يمسكه المستخدم (Thumb) */
+.admin-column_1::-webkit-scrollbar-thumb {
+  /* استخدام لون حدودك الافتراضي مع شفافية ليظهر بشكل هادئ */
+  background: var(--text-main, rgba(255, 255, 255, 0.2)); 
+  border-radius: 10px;
+  /* حركة ناعمة جداً عند التفاعل مع الشريط */
+  transition: background 0.3s ease;
+
+}
+
+#admin-user-search{
+  font-size: 12px;
+  padding: 5px 10px;
+  box-sizing: border-box;
+  
+  /* 🟢 الحل الفعال */
+  margin: 0 auto;        /* توسيط الحقل داخل العمود تماماً بدون دفع جانبي */
+  width: calc(100% - 10px);
+}
+/* 4. تأثير عند تمرير الماوس فوق الجزء المتحرك (Hover) */
+.admin-sub-content::-webkit-scrollbar-thumb:hover {
+  /* يصبح الشريط أكثر وضوحاً عند اقتراب الماوس منه */
+  background: var(--text-main, rgba(0, 122, 255, 0.6)); 
+}
+
+.admin-sub-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--wrapper-bg);
+  padding: 10px;
+  
+}
+
+.admin-sub-content {
+  background: var(--border-color);
+  display: none;
+  flex-direction: column;
+  padding: 10px;
+  overflow-y: auto;
+  border-radius: 16px;
+  
+  /* لمنع أي عنصر داخلي من تجاوز العرض حتى مع وجود الـ padding */
+  box-sizing: border-box; 
+  gap: 15px; 
+}
+
+
+.admin-sub-content::-webkit-scrollbar {
+  width: 6px; /* عرض نحيف جداً وأنيق */
+}
+
+/* 2. خلفية المجرى الذي يتحرك فيه الشريط (Track) */
+.admin-sub-content::-webkit-scrollbar-track {
+  background: transparent; /* جعله شفافاً ليتماشى مع الخلفية المودرن */
+  border-radius: 16px;
+  margin: 15px 0;
+}
+
+/* 3. الجزء المتحرك الذي يمسكه المستخدم (Thumb) */
+.admin-sub-content::-webkit-scrollbar-thumb {
+  /* استخدام لون حدودك الافتراضي مع شفافية ليظهر بشكل هادئ */
+  background: var(--text-main, rgba(255, 255, 255, 0.2)); 
+  border-radius: 10px;
+  /* حركة ناعمة جداً عند التفاعل مع الشريط */
+  transition: background 0.3s ease;
+}
+
+/* 4. تأثير عند تمرير الماوس فوق الجزء المتحرك (Hover) */
+.admin-sub-content::-webkit-scrollbar-thumb:hover {
+  /* يصبح الشريط أكثر وضوحاً عند اقتراب الماوس منه */
+  background: var(--text-main, rgba(0, 122, 255, 0.6)); 
+}
+/* الحاوية الأب للأفاتار (الـ div) */
+.user_Avatar {
+  /* تأخذ العرض الداخلي الكامل للأب بنسبة 100% */
+  width: 100%; 
+  box-sizing: border-box;
+  
+  /* لتوسيط الصورة الدائرية بداخل هذا العرض الكامل */
+  display: flex;
+  justify-content: center;
+  
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.2s ease; 
+}
+
+/* الصورة نفسها بالداخل */
+.User_Avatar_AdminDash {
+  /* نحدد حجم ثابت ومربع للصورة الدائرية حتى لا تتشوه مع العرض الكامل للأب */
+  width: 100px; 
+  height: 100px;
+  box-sizing: border-box; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  border: 2px solid var(--border-color);
+  
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ================================================= */
+/* تأثيرات الـ Hover والـ Focus الفعالة والمضمونة */
+/* ================================================= */
+
+.user_Avatar:hover .User_Avatar_AdminDash,
+.user_Avatar:focus .User_Avatar_AdminDash {
+  border-color: var(--primary-color, #007aff); 
+  box-shadow: 0 0 12px var(--primary-color, rgba(0, 122, 255, 0.5));
+}
+
+.user_Avatar:hover {
+  transform: translateY(-2px);
+}
+
+.user_Avatar:active {
+  transform: scale(0.98);
+}
+
+.user_Avatar.active-avatar {
+  position: sticky;
+  top: 0; 
+  z-index: 100;
+  
+  /* 🟢 الحل السحري: نجعل العنصر النشط يتمدد بكامل عرض الأب ليعمل الـ sticky بنجاح */
+  align-self: stretch; 
+  
+  /* منع التداخل البصري وإعطاء خلفية مصمتة بلون الـ Wrapper الخاص بك */
+  background: var(--Admin-wrapper-bg); 
+  padding: 15px 0;
+  border-radius: 12px; /* حواف ناعمة متناسقة أثناء الطفو */
+  
+  /* التأثيرات الحركية والبصرية الخاصة بك */
+  transform: scale(1.1); /* تضخيم بسيط وآمن للمساحة الجديدة */
+  pointer-events: none; 
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--text-main) 15%, transparent);
+  transition: var(--transition);
+}
+
+
+/* ////////================================================================================//////////////////// */
+/* إعدادات الحاوية الكبرى للتنظيم */
+/* إعدادات الحاوية الكبرى - تخطيط طولي */
+/* الحاوية الكلية للـ Dashboard */
+.modern-topbar-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  direction: ltr;
+  background: var(--main-bg);
+  padding: 24px;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+/* تصميم الـ Topbar المميز */
+.dash-topbar {
+  background: var(--Admin-wrapper-bg);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 20px rgba(24, 49, 79, 0.08); /* دمج خفيف لهوية الظلال */
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.topbar-left-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-avatar-wrapper {
+  position: relative;
+}
+
+.topbar-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--btn-submit-bg);
+}
+
+.status-indicator.online {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 12px;
+  height: 12px;
+  background: #10b981; /* مؤشر حالة أخضر قياسي وثابت */
+  border: 2px solid var(--Admin-wrapper-bg);
+  border-radius: 50%;
+}
+
+.topbar-user-meta .user-full-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 4px 0;
+}
+
+.topbar-user-meta .user-handle {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0 0 6px 0;
+}
+
+.role-badge {
+  background: var(--control-group-bg);
+  color: var(--btn-control-color);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+}
+
+/* لوحة المقاييس بالـ Topbar */
+.topbar-metrics-panel {
+  display: flex;
+  gap: 24px;
+  background: var(--msg-bg-secondary);
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--msg-border-color);
+}
+
+.metric-box {
+  text-align: center;
+}
+
+.metric-box strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--text-main);
+}
+
+.metric-box small {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* أزرار الـ Tabs في الـ Topbar */
+.topbar-nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  border-top: 1px solid var(--msg-border-color);
+  padding-top: 14px;
+}
+
+.nav-tab-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.nav-tab-btn:hover {
+  background: var(--msg-bg-secondary);
+  color: var(--text-main);
+}
+
+.nav-tab-btn.active {
+  background: var(--btn-submit-bg);
+  color: var(--msg-bg-primary);
+  box-shadow: 0 4px 12px rgba(0, 52, 107, 0.25);
+}
+
+/* منطقة المحتوى الديناميكية */
+.dash-dynamic-body {
+  width: 100%;
+}
+
+/* ================================== User likes Cards ========================================= */
+.likes-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* بطاقة الإعجاب الرئيسية */
+.like-activity-box {
+  background: var(--border-color);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+}
+
+.like-activity-box:hover {
+  transform: translateY(-4px);
+  /* مزج لون الحدود مع الشفافية بنسبة 20% للون و 80% شفافية */
+  background: color-mix(in srgb, var(--border-color) 20%, transparent);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* الهيدر الخاص ببيانات اللايكر */
+.like-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.liker-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.liker-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--border-color, #cfe5ff);
+}
+
+.liker-text-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.liker-name {
+  font-size: 18px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.like-time {
+  font-size: 11px;
+  color: var(--msg-text-muted);
+}
+
+.heart-icon {
+  font-size: 18px;
+}
+
+/* المحتوى وصورة البوست المعجب به */
+.like-box-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.liked-post-img {
+  width: 100%;
+  height: 140px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: var(--Admin-wrapper-bg);
+  border-right: 2px solid var(--btn-submit-bg);
+  border-left: 2px solid var(--btn-submit-bg);
+  border-top: 1px solid var(--btn-submit-bg);
+  border-bottom: 1px solid var(--btn-submit-bg);
+}
+
+.like-preview-desc {
+  font-size: 13px;
+  color: var(--btn-control-color);
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* الفوتر والعدادات الذكية */
+.like-box-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto; /* دفع الفوتر لأسفل البطاقة دائماً ثبات الأبعاد */
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.post-meta-badges {
+  display: flex;
+  gap: 12px;
+}
+
+.meta-badge {
+  font-size: 12px;
+  color: var(--btn-control-color);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.target-post-ref {
+  font-size: 11px;
+  color: var(--btn-control-color);
+  font-weight: 500;
+}
+
+/* شبكة المنشورات المتقدمة (Advanced Posts) */
+.advanced-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.advanced-post-card {
+  background: var(--Admin-wrapper-bg);
+  border: 1px solid var(--msg-border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-owner-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--msg-bg-secondary);
+  border-bottom: 1px solid var(--msg-border-color);
+}
+
+.owner-strip-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.owner-strip-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.post-media-box {
+  width: 100%;
+  height: 180px;
+  background: var(--msg-bg-secondary);
+}
+
+.post-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+.post-content-box {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.post-caption-text {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.post-counters-row {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.stat-pill {
+  font-size: 0.78rem;
+  background: var(--msg-bg-secondary);
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border: 1px solid var(--msg-border-color);
+}
+
+/* شبكة محادثات الرسائل */
+.chats-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.chat-user-card {
+  background: var(--Admin-wrapper-bg);
+  border: 1px solid var(--msg-border-color);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: var(--transition);
+}
+
+.chat-user-card:hover {
+  box-shadow: 0 4px 12px rgba(24, 49, 79, 0.1);
+  border-color: var(--border-color);
+}
+
+.chat-card-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-card-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chat-card-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-target-name {
+  margin: 0 0 2px 0;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.chat-messages-badge {
+  font-size: 0.78rem;
+  color: var(--msg-bg-primary);
+  background: var(--msg-badge-bg);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.btn-open-chat {
+  background: var(--btn-submit-bg);
+  color: var(--msg-bg-primary);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.btn-open-chat:hover {
+  background: var(--btn-submit-hover);
+}
+
+/* قوائم وتفاصيل الأمان والإشعارات */
+.notification-modern-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notification-row-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--msg-border-color);
+}
+
+.notification-row-item.status-unread { 
+  background: var(--msg-bg-secondary); 
+  border-left: 4px solid var(--msg-badge-bg); 
+}
+.notification-row-item.status-read { 
+  background: var(--Admin-wrapper-bg); 
+}
+
+.notif-row-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.notif-row-time { color: var(--msg-text-muted); font-size: 0.75rem; }
+
+.settings-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.settings-card-panel { 
+  background: var(--msg-bg-secondary); 
+  padding: 18px; 
+  border-radius: 10px; 
+  border: 1px solid var(--msg-border-color);
+}
+.panel-inner-title { margin: 0 0 12px 0; color: var(--btn-submit-bg); font-size: 1rem; font-weight: 700; }
+.panel-info-list { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; line-height: 2; }
+.panel-info-list li { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--msg-border-color); padding: 4px 0;}
+
+.safety-split-container { display: flex; flex-direction: column; gap: 20px; }
+.safety-zone-box { padding: 16px; border-radius: 10px; }
+.danger-zone { background: var(--msg-bg-secondary); border: 1px solid var(--btn-exit-bg); }
+.warning-zone { background: var(--msg-bg-secondary); border: 1px solid var(--border-color); }
+.safety-chips-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.safety-user-chip { display: flex; align-items: center; gap: 10px; background: var(--Admin-wrapper-bg); padding: 6px 14px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); border: 1px solid var(--msg-border-color); }
+.chip-avatar-img { width: 28px; height: 28px; border-radius: 50%; }
+
+.no-data-msg { color: var(--msg-text-muted); text-align: center; padding: 30px 0; font-style: italic; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======================= Chat Archive (Spying View) ============================== */
+
+/* الحاوية الأساسية للشات العرض فقط */
+.chat-window-container.read-only-archive {
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+  background-color: var(--msg-bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--msg-border-color);
+  overflow: hidden;
+}
+
+/* منطقة عرض الرسائل والـ Scroll */
+.chat-messages-display {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* صف الرسالة المشترك */
+.chat-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 80%;
+}
+
+/* الرسائل القادمة (الطرف الآخر) */
+.chat-msg-row.incoming {
+  align-self: flex-start;
+}
+
+/* الرسائل الصادرة (المستخدم الحالي) */
+.chat-msg-row.outgoing {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+/* صورة أفاتار داخل الشات */
+.chat-msg-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--msg-border-color);
+}
+
+/* حاوية الفقاعة مع الوقت */
+.chat-msg-bubble-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chat-msg-row.outgoing .chat-msg-bubble-wrapper {
+  align-items: flex-end;
+}
+
+.chat-msg-row.incoming .chat-msg-bubble-wrapper {
+  align-items: flex-start;
+}
+
+/* فقاعة الرسالة نفسها */
+.chat-msg-bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* الرسائل القادمة من الطرف الآخر */
+.chat-msg-row.incoming .chat-msg-bubble {
+  background-color: var(--msg-bubble-other);
+  color: var(--msg-bubble-other-text);
+  border-bottom-left-radius: 4px;
+  border: 1px solid var(--msg-border-color);
+}
+
+/* الرسائل الصادرة مني */
+.chat-msg-row.outgoing .chat-msg-bubble {
+  background-color: var(--msg-bubble-me);
+  color: var(--msg-bubble-me-text);
+  border-bottom-right-radius: 4px;
+}
+
+/* تنسيق الطابع الزمني الصغير للرسائل */
+.chat-msg-timestamp {
+  font-size: 11px;
+  color: var(--msg-text-muted);
+  padding: 0 4px;
+}
+
+/* تخصيص الـ Scrollbar ليكون نحيفاً ومتناسقاً */
+.chat-messages-display::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-messages-display::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-messages-display::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+.chat-messages-display::-webkit-scrollbar-thumb:hover {
+  background: var(--btn-control-color);
+}
+
+
+
+/* =======================================>>   nOn developed Part styling   <<======================================= */
+/* صندوق التنبيهات والمعاينة الجذابة */
+.info-alert-box {
+  padding: 14px 18px;
+  background: var(--msg-bg-secondary);    /* 🟢 تم تغييره للون مصمت حتى لا تظهر النصوص خلفه أثناء التمرير */
+  border-radius: 12px;
+/* استخدام لون النص الأساسي في الظل مع جعل الشفافية 50% */
+  box-shadow: 0 1px 10px color-mix(in srgb, var(--text-main) 50%, transparent);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  border: 3px solid var(--msg-badge-bg);
+  
+}
+.info-alert-box.warning {
+  border-left-color: var(--btn-exit-bg);
+}
+.info-alert-box p { margin: 0; }
+
+/* فوتر المطور الفخم */
+.developer-promo-footer {
+  position: sticky;
+  bottom: 0; /* 🟢 تحديد مكان الالتصاق في الأسفل */
+  left: 0;
+  width: 80%;
+  z-index: 10; /* لضمان ظهوره فوق النصوص والبطاقات أثناء التمرير */
+  box-sizing: border-box;
+  margin: 20px auto;
+  
+  padding: 20px;
+  background: var(--msg-bg-secondary);    /* 🟢 تم تغييره للون مصمت حتى لا تظهر النصوص خلفه أثناء التمرير */
+  border: 3px solid var(--btn-submit-hover);
+  border-radius: 12px;
+/* استخدام لون النص الأساسي في الظل مع جعل الشفافية 50% */
+  box-shadow: 0 1px 10px color-mix(in srgb, var(--text-main) 50%, transparent);
+}
+.promo-text {
+  margin: 0 0 14px 0;
+  font-size: 0.88rem;
+  color: var(--btn-control-color);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.dev-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dev-name {
+  font-weight: 700;
+  color: var(--btn-submit-bg);
+  font-size: 1rem;
+}
+.dev-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.contact-badge {
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: #fff;
+  transition: var(--transition);
+}
+.contact-badge.phone { background-color: var(--btn-submit-bg); }
+.contact-badge.phone:hover { background-color: var(--btn-submit-hover); }
+.contact-badge.email { background-color: var(--btn-submit-hover); }
+.contact-badge.email:hover {background-color: var(--btn-submit-hover); }

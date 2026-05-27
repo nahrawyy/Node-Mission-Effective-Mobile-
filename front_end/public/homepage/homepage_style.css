@@ -1,0 +1,648 @@
+/* ======================== الألوان والهوية البصرية الموحدة ======================== */
+@import url('color.css');
+
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  background: var(--main-bg); /* استخدام الخلفية المتدرجة */
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  transition: var(--transition);
+}
+
+/* ======================== SIDEBAR ======================== */
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: var(--wrapper-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+  z-index: 1100;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--btn-submit-bg);
+  margin-bottom: 40px;
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+.nav-menu { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px; 
+}
+
+.nav-btn  {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 18px;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: var(--transition);
+  text-align: left;
+}
+
+.nav-btn:hover  {
+  background: var(--btn-submit-bg);
+  color: var(--wrapper-bg);
+  transform: translateX(8px);
+}
+
+.logout-btn i {
+  color: var(--btn-exit-bg) !important;
+}
+
+/* تأثير عند مرور الماوس (Hover) */
+.logout-btn:hover {
+  background: color-mix(in srgb, var(--btn-exit-bg), transparent 40%) !important; /* خلفية حمراء شفافة جداً */
+  transform: translateX(5px); /* حركة بسيطة لليمين لإعطاء حيوية */
+}
+
+.nav-btn.active {
+  color: var(--wrapper-bg);
+  background: var(--btn-submit-bg);
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: var(--control-group-bg);
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 10px;
+}
+
+.profile-section:hover {
+  transform: scale(1.01) translateX(8px);
+  background: var(--top-bar-bg);
+}
+.profile-section.active {
+  border: 1px solid var(--btn-submit-bg);
+  box-shadow: 0 0 3px #0f172a;
+  background: var(--top-bar-bg);
+}
+
+.user_avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+
+  border: 2px solid var(--btn-submit-bg);
+  object-fit: cover;
+}
+.userfirstName {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--btn-submit-bg);
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+/* ================================================ MAIN CONTENT & TOP BAR ===================================== */
+.main-wrapper {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* التوب بار الفخم الذي طلبته */
+.top-bar {
+  width: 100%;
+  height: 70px;
+  display: flex;
+  padding: 0 40px;
+  box-sizing: border-box;
+  background: var(--top-bar-bg);
+  border-radius: 0 0 20px 20px;
+  align-items: center;
+  
+  position: sticky;
+  box-sizing: border-box;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.controls-container {
+  display: flex;
+  width: 100%;
+  justify-content: space-between; 
+  gap: 20px;
+}
+
+.language-switch, .theme-controls {
+  display: flex;
+  background: var(--control-group-bg);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-control {
+  background: none;
+  border: none;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  color: var(--btn-control-color); 
+  transition: var(--transition);
+}
+
+.btn-control:hover {
+  background: var(--wrapper-bg);
+  color: var(--btn-submit-bg);
+}
+.btn-control.active {
+  background: var(--wrapper-bg);
+  color: var(--btn-submit-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+#home-user-search {
+  box-shadow:0 0 3px var(--box-shadow);
+}
+/* ====================================================== FEED & POSTS ======================== */
+.content-area {
+  padding: 40px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.news-feed {
+  display: flex;
+  flex-direction: column; /* ترتيب المنشورات تحت بعضها */
+  align-items: center;
+  width: 100%;           /* يأخذ العرض المتاح */
+  max-width: 1000px;      
+  min-width: 800px;
+  gap: 20px;  
+  margin: 0 auto;
+}
+
+
+.post-card {
+  width: 100%;
+  max-width: 50vw;
+  background: #130e461a;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.post-header {
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-avatar { 
+  width: 35px; 
+  height: 35px; 
+  border-radius: 50%; 
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.post-avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 4px var(--box-shadow);
+}
+
+
+.post-user { font-weight: 700; color: var(--text-main); }
+
+
+
+.more-options {
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 20px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+
+.post-media {
+  width: 100%;
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--Post-item-bg); 
+  border-radius: 0 0 12px  12px;
+}
+
+.post-media img {
+  aspect-ratio: 1/1;
+
+  height: 100%;
+  object-fit: contain; 
+  display: flex;
+}
+
+
+
+.post-actions {
+  padding: 15px 20px;
+  display: flex;
+  gap: 20px;
+}
+.post-caption-container {
+  padding: 10px 15px; /* مساحة للنص بعيداً عن الحواف */
+}
+
+
+.post-caption{
+  padding: 1vw;
+  border-radius: 10px;
+  transition: var(--transition);
+}
+.post-caption.collapsed {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+  width: fit-content;
+  max-width: 70%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+}
+.post-caption.expanded {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+  max-width: 100%;
+  max-height: fit-content;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: normal; 
+  word-break: break-word;
+  cursor: pointer;
+  background: var(--border-color);
+}
+
+.post-caption:hover{
+  background: var(--border-color);
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  /* font-weight: 700; */
+  cursor: pointer;
+  font-size: 15px;
+  transition: var(--transition);
+}
+.action-btn i {
+  /* تأكد أن الأيقونة لا ترث وزن الخط من الأب بشكل إجباري */
+  transition: all 0.3s ease;
+}
+
+.action-btn i:hover { color: var(--btn-submit-bg); transform: scale(1.8); }
+.action-btn i:active { color: var(--btn-submit-bg); transform: scale(1.3); }
+
+
+
+.action-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* المسافة بين الأيقونة والرقم */
+}
+
+.like-count, .comment-count {
+  font-weight: 500;
+  color: #666; /* لون رمادي هادئ للأرقام */
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition);
+}
+
+.like-count:hover, .comment-count:hover {
+  text-decoration: underline; /* يعطي إيحاء للمستخدم أن العنصر قابل للضغط عند تمرير الماوس */
+  color: var(--text-main);
+}
+
+/* ================================  Create Posts Style ============================================ */
+#section-create {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* تغميق الخلفية قليلاً للتركيز */
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; /* قيمة عالية لضمان الظهور فوق كل شيء */
+  backdrop-filter: blur(8px);
+}
+
+.create-post-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: auto;
+  height: 50%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.simple-create-card {
+  background: var(--wrapper-bg); /* استخدام خلفية الحاوية */
+  width: 90%;
+  max-width: 800px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 25px;
+  border-bottom: 1px solid var(--border-color); /* إضافة حدود سفلية متغيرة */
+}
+
+
+.create-post-head {
+  color: var(--btn-submit-bg); /* لون النص الرئيسي */
+  
+  font-size: 20px;
+}
+
+.modal-content {
+  display: flex;
+  min-height: 400px;
+  padding: 5px;
+  gap: 5px;
+}
+
+.photo-area {
+  flex: 1.5;
+  background: var(--control-group-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  border-radius: 16px; /* زوايا أكثر انحناءً لعصرية أكثر */
+  overflow: hidden; /* لضمان عدم خروج الصورة عن الحدود */
+  transition: var(--transition);
+  border: 2px dashed transparent; /* حدود مخفية مبدئياً */
+  min-height: 300px; /* ضمان مساحة كافية */
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05); /* ظل داخلي ناعم */
+}
+
+/* تأثير عند تمرير الماوس */
+.photo-area:hover {
+  background: var(--border-color);
+  border-color: var(--btn-submit-bg); /* ظهور الحدود بلون الهوية */
+  transform: translateY(-2px); /* حركة رفع بسيطة */
+}
+
+/* تنسيق الصورة Preview */
+.photo-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* تنسيق حاوية التلميح (Upload Hint) */
+#uploadHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  text-align: center;
+  padding: 20px;
+}
+
+.photo-area:hover #uploadHint {
+  color: var(--btn-submit-bg); /* تغيير لون النص والأيقونة عند الـ Hover */
+  transform: scale(1.05);
+}
+
+/* تنسيق الأيقونة */
+#uploadHint i {
+  font-size: 3rem; /* حجم كبير للأيقونة */
+  opacity: 0.7;
+  background: var(--wrapper-bg);
+  padding: 20px;
+  border-radius: 50%; /* خلفية دائرية للأيقونة */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* تنسيق النص */
+#uploadHint p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.details-area {
+  flex: 1;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--border-color); /* حدود متغيرة حسب الثيم */
+  background: var(--wrapper-bg);
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mini-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+}
+
+#postCaption {
+  flex: 1;
+  border: none;
+  resize: none;
+  outline: none;
+  font-size: 14px;
+  padding: 10px;
+  border-radius: 10px;
+  background: transparent; /* لضمان ظهور خلفية الحاوية */
+  color: var(--text-main);
+  background:var(--control-group-bg) ;
+}
+
+#postCaption::placeholder {
+  color: var(--text-secondary);
+}
+
+.extra-options {
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+  box-sizing: border-box;
+  margin-top: 10px;
+}
+
+.option-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  background: var(--control-group-bg);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.option-item:hover {
+  background: var(--border-color);
+  transform: translateX(1px); /* حركة بسيطة تعطي شعوراً بالتفاعل */
+}
+
+/* تخصيص شكل الـ Checkbox/Switch */
+.option-item input[type="checkbox"] {
+  accent-color: var(--border-color); /* تلوين الـ checkbox بلون الهوية */
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  pointer-events: auto; 
+}
+
+/* عندما يكون الإدخال بداخله مفعلاً، يتغير شكل الحاوية */
+.option-item:has(input:checked) {
+  background: var(--border-color);
+  border-color: var(--border-color);
+}
+
+/* تغيير لون النص للأبيض عند التفعيل ليكون مقروءاً */
+.option-item:has(input:checked) span,
+.option-item:has(input:checked) {
+  color: #ffffff;
+}
+
+
+
+/* في حال كنت تستخدم نصوصاً ثانوية داخل الخيار */
+.option-item span {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+
+.close-modal {
+  color: var(--btn-exit-bg);
+  background: var(--btn-exit-bg, rgba(0, 0, 0, 0.4));
+  border-radius: 50%; /* زوايا أكثر نعومة وعصرية */
+  height: 25px;
+  width: 25px;
+  font-size: 25px;
+  outline: none;
+  border: none;
+  font-weight: 700;
+  padding: 8px;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.close-modal:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: var(--btn-exit-bg, rgba(0, 0, 0, 0.7));
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+.close-modal:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.share-link {
+  background: var(--btn-submit-bg);
+  border: none;
+  color: #ffffff; /* نص أبيض للتباين العالي */
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 20px;
+  border-radius: 8px; /* زوايا منحنية عصرية */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.share-link:hover {
+  background: var(--btn-submit-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.share-link:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* حالة التعطيل (عندما يكون الحقل فارغاً مثلاً) */
+.share-link:disabled {
+  background: var(--text-secondary);
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Authentication</title>
+  <link rel="stylesheet" href="log_style.css">
+  <!-- CSS الخاص بالمكتبة -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+  <!-- JS الخاص بالمكتبة -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="auth-body">
+
+  <header class="top-bar">
+    <div class="controls-container">
+      <div class="language-switch">
+        <button class="btn-control js-lang-en">EN</button>
+        <button class="btn-control js-lang-ru">RU</button>
+      </div>
+      <div class="theme-controls">
+        <button class="btn-control js-light-mode" data-i18n="lightBtn">Light</button>
+        <button class="btn-control js-dark-mode" data-i18n="darkBtn">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  
+
+  <h3 class="app-title" data-i18n="appTitle">Node Mission App</h3>
+  <div class="auth-wrapper">
+    <!-- قسم تسجيل الدخول -->
+    <div class="login-section">
+      <h2 class="auth-title" data-i18n="loginTitle">Login</h2>
+      <form class="login-form" id="login_form">
+        <input type="email" class="form-input" id="login_email" data-i18n-plh="emailPlh" placeholder="Email Address">
+        
+        <input type="password" class="form-input" id="login_password" data-i18n-plh="passPlh" placeholder="Password">
+        
+        <button type="submit" class="btn-submit" data-i18n="signInBtn">Sign In</button>
+      </form>
+      <p class="switch-text">
+        <span data-i18n="noAccount">Don't have an account?</span>
+        <button class="btn-link js-to-signup" data-i18n="regNow">Register Now</button>
+      </p>
+    </div>
+
+    <!-- قسم إنشاء حساب جديد -->
+    <div class="signup-section js-hidden">
+      <h2 class="auth-title" data-i18n="createAcc">Create Account</h2>
+      <form class="signup_form" id="signup_form">
+        <div class="profile-upload">
+          <label for="profileImgInput" class="profile-label">
+            <div class="profile-preview" id="imagePreview">
+              <img class="default_img_create_account" src="default.png" alt="photo" id="profileDisplayImg">
+            </div>
+          </label>
+          <input type="file" id="profileImgInput" class="js-profile-input" accept="image/*" hidden>
+        </div>
+      
+        <!-- تم إضافة الـ IDs المطلوبة -->
+        <input type="text" class="form-input" data-i18n-plh="firstName" placeholder="first Name" id="firstName">
+        <input type="text" class="form-input" data-i18n-plh="lastname" placeholder="last Name" id="lastName">
+        <input type="date" class="form-input" id="birthDate">
+        <input type="email" class="form-input" data-i18n-plh="emailPlh" placeholder="Email Address" id="email">
+        <input type="password" class="form-input" data-i18n-plh="passPlh" placeholder="Password" id="password">
+        
+        <select class="form-select" id="role">
+          <option value="user" data-i18n="userOpt">User</option>
+          <option value="admin" data-i18n="adminOpt">Admin</option>
+        </select>
+      
+        <button type="submit" class="btn-submit" data-i18n="confirmReg">Confirm Registration</button>
+      </form>
+      <p class="switch-text">
+        <span data-i18n="haveAcc">Already have an account?</span>
+        <button class="btn-link js-to-login" data-i18n="loginHere">Login here</button>
+      </p>
+    </div>
+  </div>
+  
+  <script src="/back_end/auth_logic.js"></script>
+  <script src="auth_style.js"></script>
+</body>
+</html>

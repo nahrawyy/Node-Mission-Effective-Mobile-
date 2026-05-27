@@ -1,0 +1,297 @@
+/* تعريف المتغيرات للألوان فقط */
+:root {
+  --main-bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --top-bar-bg: linear-gradient(50deg, #0000002b 0%, #609dff 100%);
+  --wrapper-bg: #ffffff;
+  --app-title-color: #1a2a6c;
+  --auth-title-color: #1a1f36;
+  --input-border: #e1e1e1;
+  --input-bg: #ffffff;
+  --text-main: #1a1f36;
+  --text-secondary: #666;
+  --btn-submit-bg: #007bff;
+  --btn-submit-hover: #0056b3;
+  --control-group-bg: rgba(255, 255, 255, 0.5);
+  --btn-control-color: #4a5568;
+}
+
+/* الوضع الليلي - تغيير الألوان فقط */
+[data-theme="dark"] {
+  --main-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --top-bar-bg: linear-gradient(50deg, #0000006b 0%, #1e3a8a 100%);
+  --wrapper-bg: #1e293b;
+  --app-title-color: #60a5fa;
+  --auth-title-color: #f8fafc;
+  --input-border: #334155;
+  --input-bg: #0f172a;
+  --text-main: #f8fafc;
+  --text-secondary: #94a3b8;
+  --btn-submit-bg: #3b82f6;
+  --btn-submit-hover: #2563eb;
+  --control-group-bg: rgba(0, 0, 0, 0.3);
+  --btn-control-color: #cbd5e1;
+}
+
+.auth-body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--main-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  height: 100vh;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* ==================================== تطبيق المتغيرات على كودك الأصلي ==================================*/
+.top-bar {
+  width: 100%;
+  position: relative;
+  top: 0;
+  left: 0;
+  display: flex;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  background: var(--top-bar-bg);
+  border-radius: 0 0 10px 10px;
+  z-index: 1000;
+}
+
+.controls-container {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.language-switch, .theme-controls {
+  display: flex;
+  background: var(--control-group-bg);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.btn-control {
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px;
+  color: var(--btn-control-color);
+  transition: all 0.2s ease;
+}
+
+.btn-control:hover {
+  background: var(--wrapper-bg);
+  color: var(--btn-submit-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.btn-control.active {
+  background: var(--wrapper-bg);
+  color: var(--btn-submit-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================= BODY ================================= */
+
+
+
+.app-title {
+  text-align: center;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  font-size: 32px;
+  letter-spacing: 1px;
+  color: var(--app-title-color);
+  text-transform: uppercase;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 420px;
+  background: var(--wrapper-bg);
+  padding: 40px;
+  margin-bottom: 20px;
+  
+  max-height: 85vh; 
+  overflow-y: auto;
+  
+  display: block; 
+  
+  border-radius: 16px;
+  box-sizing: border-box;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  
+  position: relative;
+}
+
+/* تحسين شكل السكرول بار عشان ميبقاش شكله وحش */
+.auth-wrapper::-webkit-scrollbar {
+  width: 5px;
+}
+
+.auth-wrapper::-webkit-scrollbar-thumb {
+  background: var(--btn-submit-bg);
+  border-radius: 10px;
+}
+
+.auth-title {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 24px;
+  color: var(--auth-title-color);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.form-input, .form-select {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px 15px;
+  border: 1px solid var(--input-border);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 15px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--btn-submit-bg);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.btn-submit {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background-color: var(--btn-submit-bg);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: var(--btn-submit-hover);
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+.switch-text {
+  
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--btn-submit-bg);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 5px;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================================================== */
+.profile-upload {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.profile-preview {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px dashed var(--input-border);
+  background-color: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.profile-preview:hover {
+  border-color: var(--btn-submit-bg);
+}
+
+.profile-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.default_img_create_account {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* لضمان عدم تشوه الصورة */
+}
+
+
+/* حاوية القص التي ستظهر للمستخدم */
+.cropper-container-wrapper {
+  max-width: 100%;
+  max-height: 400px;
+  background-color: #000;
+}
+
+/* زر التأكيد بعد القص */
+.btn-crop-confirm {
+  margin-top: 10px;
+  background: var(--btn-submit-bg);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.js-hidden {
+  display: none;
+}
+
+
+/* مثال لتلوين طلب المتابعة المعلق باللون البرتقالي التنبيهي */
+.fa-user-clock {
+  color: #ff9800 !important; 
+}
+
+/* تلوين المتابع الفعلي باللون الأخضر أو لون موقعك الأساسي */
+.fa-user-check {
+  color: #0056b3 ;
+}

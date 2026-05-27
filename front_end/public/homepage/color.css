@@ -1,0 +1,69 @@
+/* ======================== الهوية البصرية والألوان الموحدة للمشروع ======================== */
+:root {
+  /* 🟢 تحسين وتنعيم ألوان الوضع الفاتح (Light Mode Enhancement) */
+  --main-bg: linear-gradient(135deg, #eef2f7 0%, #bae1ff 100%);        /* الخلفية الزرقاء الفاتحة المريحة */
+  --top-bar-bg: linear-gradient(50deg, rgba(125, 125, 203, 0.45) 0%, #609dff 100%); /* بار علوي ناعم */
+  --wrapper-bg: #ffffff;
+  --Admin-wrapper-bg: #e2e7f5;                                         /* تحسين البنفسجي الفاتح ليكون مريحاً */
+  --text-main: #1a1f36;
+  --text-secondary: #5c6479;                                           /* رمادي ناعم ومقروء */
+  --border-color: rgba(125, 125, 203, 0.3);                            /* حدود خفيفة وشفافة */
+  --btn-submit-bg: #00346b;
+  --btn-submit-hover: #0056b3;
+  --control-group-bg: rgba(180, 202, 255, 0.4);                        /* خلفية تحكم ناعمة */
+  --btn-control-color: #24334b;
+  --box-shadow: rgba(24, 49, 79, 0.12);                                /* ظلال ناعمة جداً بدلاً من الداكنة الحادة */
+  --btn-exit-bg: #d92121;                                              /* أحمر خروج صريح ومريح */
+  --transition: all 0.3s ease;
+  
+  /* ألوان العناصر الإضافية المدمجة */
+  --Post-item-bg: #f1f5f9;                                             /* خلفية منشورات فاتحة ومريحة */
+  --grid-item-bg: #e2e8f0;                                             /* خلفية شبكة ناعمة */
+  --notify-item-bg: linear-gradient(135deg, #bae1ff 100%, #e2eaf4 0%); /* تنعيم خلفية الإشعارات الفاتحة */
+
+  /* ألوان نظام الرسائل (الوضع الفاتح) */
+  --msg-bg-primary: #ffffff;
+  --msg-bg-secondary: #f8fafc;
+  --msg-border-color: #e2e8f0;
+  --msg-text-main: #0f172a;
+  --msg-text-muted: #64748b;
+  --msg-bubble-me: #00346b;
+  --msg-bubble-me-text: #ffffff;
+  --msg-bubble-other: #f1f5f9;
+  --msg-bubble-other-text: #0f172a;
+  --msg-badge-bg: #ef4444;
+}
+
+/* ======================== الوضع الليلي الموحد (Dark Mode - محمي تماماً) ======================== */
+[data-theme="dark"] {
+  /* ⚠️ تم الاحتفاظ بكافة القيم الداكنة الخاصة بك كما هي دون أي تعديل */
+  --main-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --top-bar-bg: linear-gradient(50deg, #0000006b 0%, #1e3a8a 100%);
+  --wrapper-bg: #1e293b;
+  --Admin-wrapper-bg: #1e293b;
+  --text-main: #f8fafc;
+  --btn-submit-bg: #007bff;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --control-group-bg: rgba(0, 0, 0, 0.3);
+  --btn-control-color: #cbd5e1;
+  --box-shadow: #5da6ff73;
+  --btn-exit-bg: #fe00009e;
+  
+  /* العناصر المدمجة للوضع الداكن */
+  --Post-item-bg: #000101;
+  --grid-item-bg: #000101;
+  --notify-item-bg: linear-gradient(135deg,  #1e293b 100% , #415b97 100%,);
+
+  /* ألوان نظام الرسائل للوضع الليلي */
+  --msg-bg-primary: #1e293b;
+  --msg-bg-secondary: #0f172a;
+  --msg-border-color: #334155;
+  --msg-text-main: #b2cae2; /* من الملف الأول المرفق */
+  --msg-text-muted: #94a3b8;
+  --msg-bubble-me: #3b82f6;
+  --msg-bubble-me-text: #ffffff;
+  --msg-bubble-other: #334155;
+  --msg-bubble-other-text: #f8fafc;
+  --msg-badge-bg: #ef4444;
+}

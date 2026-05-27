@@ -1,0 +1,577 @@
+/* ======================== الألوان والهوية البصرية الموحدة ======================== */
+@import url('color.css');
+
+/* ======================== قسم الرسائل - تصميم حديث وناعم ======================== */
+#section-messages {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  background: var(--msg-bg-primary);
+  border-radius: 28px;
+  overflow: hidden;
+  font-family: inherit;
+  direction: rtl;
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(2px);
+}
+
+#msg-active-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* ملء كامل طول حاوية الـ msg-chat-area */
+  overflow: hidden; /* منع الكارت بالكامل من التمدد خارج الشاشة */
+}
+
+/* ===== الشريط الجانبي ===== */
+.msg-sidebar {
+  width: 340px;
+  border-left: 1px solid var(--msg-border-color);
+  display: flex;
+  flex-direction: column;
+  background: #007bff1a;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== حقل البحث ===== */
+.msg-search-box {
+  padding: 20px 16px;
+  position: relative;
+  border-bottom: 1px solid var(--msg-border-color);
+}
+
+.msg-user-search {
+  width: 100%;
+  padding: 12px 18px;
+  max-width: 20vw;
+  border: 1px solid var(--msg-border-color);
+  border-radius: 40px;
+  background: var(--msg-bg-primary);
+  color: var(--msg-text-main);
+  font-size: 14px;
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+
+.msg-user-search:focus {
+  outline: none;
+  border-color: var(--btn-submit-bg);
+  box-shadow: 0 0 0 3px rgba(0, 52, 107, 0.1);
+}
+
+/* ======================================== نتائج البحث ============================================= */
+.search-results-dropdown {
+  position: absolute;
+  top: 75px;
+  left: 16px;
+  right: 16px;
+  background: var(--msg-bg-primary);
+  border: 1px solid var(--msg-border-color);
+  border-radius: 20px;
+  z-index: 10;
+  max-height: 260px;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.search-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--msg-text-main);
+  transition: var(--transition);
+  border-radius: 16px;
+  margin: 4px 8px;
+}
+
+.search-item:hover {
+  background: var(--msg-bg-secondary);
+  transform: translateX(4px);
+}
+
+.H_search_item {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center; /* محاذاة عمودية */
+  justify-content: space-between; /* دفع الزر لليمين والبيانات لليسار */
+  gap: 12px;
+  color: var(--msg-text-main);
+  transition: var(--transition);
+  border-radius: 16px;
+  margin: 4px 8px;
+  background-color: transparent; /* تأكد من أن الخلفية شفافة في الحالة العادية */
+}
+
+.H_search_item:hover {
+  background: var(--msg-bg-secondary);
+  transform: translateX(4px);
+}
+
+/* تنسيق إضافي لداخل العنصر لضمان تناسق الصورة والاسم */
+.H_search_item .Hconv-avatar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.H_search_item .Hconv-avatar img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ===== قائمة المحادثات ===== */
+.conversations-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.conv-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  gap: 14px;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: var(--transition);
+  margin-bottom: 4px;
+}
+
+.conv-item:hover {
+  background: var(--msg-bg-primary);
+  transform: translateX(4px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.conv-item.active {
+  background: linear-gradient(135deg, rgba(0, 52, 107, 0.1), rgba(96, 157, 255, 0.08));
+  border: 1px solid var(--border-color);
+}
+
+/* ===== الصورة الرمزية ===== */
+.conv-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--btn-submit-bg), var(--btn-submit-hover));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.conv-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ===== تفاصيل المحادثة ===== */
+.conv-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.conv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.conv-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--msg-text-main);
+}
+
+.conv-time {
+  font-size: 0.7rem;
+  color: var(--msg-text-muted);
+}
+
+.conv-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.conv-last-msg {
+  font-size: 0.8rem;
+  color: var(--msg-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.conv-badge {
+  background: var(--msg-badge-bg);
+  color: white;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 30px;
+  font-weight: bold;
+  min-width: 22px;
+  text-align: center;
+}
+
+
+/* =====---------------------------    الحالة الفارغة    -----------------------------------===== */
+.chat-empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--msg-text-muted);
+  text-align: center;
+  gap: 12px;
+}
+
+/* تأثير الفلاش على الأيقونة الفارغة */
+@keyframes flashIcon {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+    color: var(--box-shadow);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+}
+
+.empty-icon {
+  font-size: 5rem;
+  opacity: 0.5;
+  margin-bottom: 8px;
+  animation: flashIcon 1.5s ease-in-out infinite;
+}
+
+.chat-empty-state h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+  padding: 0 20px;
+  color: var(--msg-text-main);
+  line-height: 1.4;
+  text-align: center;
+  word-wrap: break-word;
+  max-width: 280px;
+}
+
+.chat-empty-state p {
+  font-size: 0.9rem;
+  margin: 0;
+  padding: 0 20px;
+  color: var(--msg-text-muted);
+  line-height: 1.5;
+  text-align: center;
+  word-wrap: break-word;
+  max-width: 260px;
+}
+
+/* تأثير wrap للعناوين */
+.chat-empty-state h3,
+.chat-empty-state p {
+  word-break: break-word;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* ===== الشات النشط ===== */
+.active-chat-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ===== هيدر الشات ===== */
+.chat-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--msg-border-color);
+  background: var(--msg-bg-secondary);
+  backdrop-filter: blur(10px);
+}
+
+.chat-partner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.partner-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--btn-submit-bg), var(--btn-submit-hover));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.partner-name {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--msg-text-main);
+}
+
+/* ================================== جسم الرسائل ========================================= */
+.chat-messages-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  
+  flex-grow: 1;      /* تجعل الحاوية تأخذ كل المساحة المتاحة بين الهيدر والفوتر */
+  height: 0;         /* 💡 حيلة سحرية لإجبار الفليكس بوكس على تفعيل السكرول بدلاً من تمديد الحاوية */
+  overflow-y: auto;  /* تفعيل التمرير العمودي فقط عند تخطي الحد */
+  
+  background: var(--msg-bg-primary);
+}
+
+.msg-chat-area {
+  display: flex;
+  flex-direction: column;
+  background: var(--msg-bg-primary);
+  height: 100%;
+  overflow: hidden;
+}
+/* ===== زر تحميل المزيد ===== */
+.load-more-btn {
+  align-self: center;
+  background: transparent;
+  border: 1px solid var(--msg-border-color);
+  color: var(--msg-text-main);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 8px 18px;
+  border-radius: 40px;
+  margin-bottom: 20px;
+  transition: var(--transition);
+}
+
+.load-more-btn:hover {
+  background: var(--msg-bg-secondary);
+  transform: scale(1.02);
+}
+
+/* ===== فقاعة الرسالة ===== */
+.msg-row {
+  display: flex;
+  margin-bottom: 12px;
+  width: 100%;
+}
+/* رسائلي (me) تظهر على اليمين */
+.msg-row.me {
+  justify-content: flex-start;
+}
+
+/* رسائل الآخر (other) تظهر على اليسار */
+.msg-row.other {
+  justify-content: flex-end;
+}
+
+/* ألوان مختلفة */
+.msg-row.me .msg-bubble {
+  background: var(--msg-bubble-me);
+  color: var(--msg-bubble-me-text);
+  font-size: 20px;
+  border-bottom-right-radius: 6px;
+}
+
+.msg-row.other .msg-bubble {
+  background: var(--msg-bubble-other);
+  color: var(--msg-bubble-other-text);
+  font-size: 20px;
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bubble {
+  max-width: 70%;
+  padding: 12px 18px;
+  border-radius: 24px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  word-break: break-word;
+  transition: var(--transition);
+  backdrop-filter: blur(4px);
+}
+
+
+/* ===== تذييل الشات ===== */
+.chat-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--msg-border-color);
+  background: var(--msg-bg-secondary);
+  backdrop-filter: blur(10px);
+}
+
+#msg-send-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+#msg-input-field {
+  flex: 1;
+  padding: 14px 20px;
+  border: 1px solid var(--msg-border-color);
+  border-radius: 50px;
+  background: var(--msg-bg-primary);
+  color: var(--msg-text-main);
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+#msg-input-field:focus {
+  outline: none;
+  border-color: var(--btn-submit-bg);
+  box-shadow: 0 0 0 3px rgba(0, 52, 107, 0.1);
+}
+
+#msg-send-btn {
+  background: var(--btn-submit-bg);
+  color: white;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+#msg-send-btn:hover {
+  background: var(--btn-submit-hover);
+  transform: scale(1.05);
+}
+
+
+
+/* تنسيق الـ Input Section */
+.send-form {
+  position: sticky;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--msg-border-color);
+  background: var(--msg-bg-primary);
+  box-shadow: 0 0 3px var(--box-shadow);
+  border-radius: 10px
+}
+
+#modal-input-field {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: 25px;
+  border: 1px solid var(--msg-border-color);
+  background: var(--msg-bg-secondary);
+  color: var(--msg-text-main);
+  outline: none;
+}
+
+#modal-input-field:focus {
+  border-color: var(--primary-color, #3b82f6);
+}
+
+.send-form button {
+  background: var(--primary-color, #3b82f6);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.send-form button:hover {
+  background: var(--primary-hover, #2563eb);
+}
+
+/* تنسيق الـ Log لضمان ظهور الرسائل بشكل صحيح */
+.messages-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* ===== كلاسات مساعدة ===== */
+.hidden {
+  display: none !important;
+}
+
+/* ===== سكرول مخصص ===== */
+.chat-messages-body::-webkit-scrollbar,
+.conversations-list::-webkit-scrollbar,
+.search-results-dropdown::-webkit-scrollbar {
+  width: 5px;
+  
+}
+
+.chat-messages-body::-webkit-scrollbar-track,
+.conversations-list::-webkit-scrollbar-track {
+  background: var(--msg-border-color);
+  border-radius: 10px;
+  margin: 10px 0 ;
+}
+
+.chat-messages-body::-webkit-scrollbar-thumb,
+.conversations-list::-webkit-scrollbar-thumb {
+  background: var(--msg-text-muted);
+  border-radius: 10px; 
+}
+
+/* ===== استجابة للشاشات الصغيرة ===== hidden*/
+@media (max-width: 768px) {
+  #section-messages {
+    flex-direction: column;
+    height: 90vh;
+    border-radius: 20px;
+  }
+  
+  .msg-sidebar {
+    width: 100%;
+    max-height: 45%;
+  }
+  
+  .msg-chat-area.active-mobile {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    background: var(--msg-bg-primary);
+    border-radius: 20px;
+  }
+  
+  .msg-bubble {
+    max-width: 85%;
+  }
+}

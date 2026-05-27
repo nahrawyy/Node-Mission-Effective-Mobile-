@@ -1,0 +1,1201 @@
+/* ======================== الألوان والهوية البصرية الموحدة ======================== */
+@import url('color.css');
+
+
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* ------------------------------------------ ShowSubmit_Func --------------------------------------------- */
+/* =========================================== Modern Alert =============================================== */
+.custom-alert-container {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  background: var(--wrapper-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 25px -5px var(--box-shadow);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.custom-alert-container.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.custom-alert-icon {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+}
+
+.custom-alert-message {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.custom-alert-container.success .custom-alert-icon {
+  color: var(--btn-submit-bg);
+}
+
+.custom-alert-container.error {
+  border-color: rgba(165, 1, 1, 0.2);
+}
+.custom-alert-container.error .custom-alert-icon {
+  color: var(--btn-exit-bg);
+}
+
+
+
+
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //------------------------------------ Universal Modal Style ---------------------------------------- // */
+
+.p-modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.7); 
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; 
+  backdrop-filter: blur(8px);
+}
+
+.p-modal-wrapper {
+  background: var(--wrapper-bg);
+  width: 90%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px; 
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: pModalSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.p-modal-header {
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--top-bar-bg); 
+  color: var(--text-main); 
+}
+
+.p-modal-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* زر الإغلاق */
+
+.p-modal-close-btn {
+  color: var(--btn-exit-bg);
+  background: var(--btn-exit-bg, rgba(0, 0, 0, 0.4));
+  border-radius: 50%; /* زوايا أكثر نعومة وعصرية */
+  height: 25px;
+  width: 25px;
+  font-size: 25px;
+  outline: none;
+  border: none;
+  font-weight: 700;
+  padding: 8px;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.p-modal-close-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: var(--btn-exit-bg, rgba(0, 0, 0, 0.7));
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+}
+
+.p-modal-close-btn:active {
+  transform: translateY(0) scale(0.9);
+}
+/* محتوى المودال */
+.p-modal-main-body {
+  padding: 10px;
+  max-height: 75vh;
+  overflow-y: auto;
+  background: var(--wrapper-bg);
+  color: var(--text-main);
+}
+
+/* تخصيص السكرول بار داخل المودال ليناسب التصميم */
+.p-modal-main-body::-webkit-scrollbar {
+  width: 10px;
+}
+.p-modal-main-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--btn-submit-bg), var(--btn-submit-hover));
+  border-radius: 10px 0 0 10px;
+}
+
+@keyframes pModalSlide {
+  from { transform: translateY(30px) scale(0.95); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modern-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: var(--control-group-bg);
+  border-radius: 12px;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.setting-row:hover {
+  
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.setting-info h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.setting-info p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--border-color);
+  transition: var(--transition);
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px; width: 20px;
+  left: 3px; bottom: 3px;
+  background-color: var(--wrapper-bg);
+  transition: var(--transition);
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background: var(--btn-submit-bg);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+.save-btn {
+  position: sticky;
+  bottom: 10px;
+  margin: 20px auto;
+  background: var(--btn-submit-bg);
+  color: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: var(--transition);
+  z-index: 100;
+  width: calc(100% - 40px);
+}
+
+.save-btn:hover {
+  background: var(--btn-submit-hover);
+  transform: translateY(4px) scale(1.02);
+}
+
+.save-btn:active {
+  background: var(--btn-submit-hover);
+  transform: translateY(1px) scaleX(0.8);
+}
+
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //--------------------------------- Modal Content .. Bio window ------------------------------------- // */
+/* // ----------------------------------- BIO Modal Settings styles ------------------------------------ // */
+/* مجموعة الإدخال */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 0 10px;
+}
+
+/* التسمية مع الأيقونة */
+.input-label {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.input-label i {
+  font-size: 13px;
+  color: var(--btn-submit-bg); /* لون الأيقونة من نفس لون الأزرار */
+  width: 18px;
+  text-align: center;
+}
+
+/* الحقل الفعلي */
+.modern-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--control-group-bg);
+  color: var(--text-main);
+  font-size: 14px;
+  transition: var(--transition);
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* تأثير عند التركيز (Focus) */
+.modern-input:focus {
+  border-color: var(--btn-submit-bg);
+  background-color: var(--wrapper-bg);
+  box-shadow: 0 0 0 3px rgba(0, 52, 107, 0.1); /* توهج خفيف جداً */
+}
+
+/* ملاحظة صغيرة تحت الحقل */
+.input-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-left: 5px;
+}
+
+/* تحسين شكل الـ Placeholder */
+.modern-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //--------------------------------- Modal Content .. Block window ----------------------------------- // */
+/* ======================================== Block Modal Styles =============================================*/
+
+
+.modern-settings.block-modal {
+  background: var(--wrapper-bg);
+  border-radius: 16px; /* توحيد الحواف مع الحقول والأزرار */
+  width: 100%;
+  max-width: 100%; /* إلغاء الـ 420px الثابتة ليتنفس المحتوى داخل المودال الكبير */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px; /* ترك مساحة مريحة للمحتوى الداخلي */
+}
+
+/* قسم معلومات المستخدم */
+/* / */
+
+.modern-settings .user-info {
+  /* position: -webkit-sticky; لدعم متصفحات Safari */
+  position: sticky;
+  top: -10px; /* 🌟 مصيري: يحدد نقطة الالتصاق في الأعلى تماماً (تعوض الـ padding 10px للأب) */
+  
+  /* 🌟 إضافات مصيرية لجعل الـ Sticky مثالي ومحجوب */
+  background: var(--wrapper-bg); /* نفس خلفية المودال لمنع تداخل النصوص المتحركة خلفها */
+  z-index: 10; /* لترتفع فوق السويتشات وحقل النص أثناء التمرير */
+  margin: -10px -10px 0 -10px; /* تمديد الحواف لتغطية البادينج الجانبي للأب */
+  padding: 10px 10px 16px 10px; /* إعادة المساحات الداخلية لتبدو طبيعية بعد التمديد */
+  
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px dashed var(--border-color);
+  width: calc(100% + 20px); /* لتعويض التمدد الهامشي الجانبي */
+  box-sizing: border-box;
+}
+
+.modern-settings .avatar-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+  background: var(--control-group-bg);
+  flex-shrink: 0; /* منع تشوه صورة الآفاتار */
+}
+
+.modern-settings #block-user-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modern-settings .user-meta strong {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.modern-settings .user-meta p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 4px 0 0 0; /* ضبط الهوامش */
+}
+
+/* صندوق التحذير (Warning Box) المطور */
+.modern-settings .warning-box {
+  background: var(--control-group-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px; /* توحيد الحواف مع الـ setting-row */
+  padding: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modern-settings .warning-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--btn-exit-bg); 
+  margin-bottom: 10px;
+}
+
+.modern-settings .warning-header i {
+  font-size: 1.2rem;
+}
+
+.modern-settings .warning-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.modern-settings .warning-sub {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.modern-settings .warning-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modern-settings .warning-list li {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modern-settings .warning-list li i {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+/* تعديل حقل النص (Textarea) ليطابق الـ modern-input تماماً */
+.modern-settings textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px; /* متناسق مع modern-input */
+  background: var(--control-group-bg); /* نفس خلفية الحقول الأخرى */
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 14px;
+  resize: none;
+  transition: var(--transition);
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* تأثير التركيز (Focus) المتوافق مع الهوية */
+.modern-settings textarea:focus {
+  border-color: var(--btn-submit-bg);
+  background-color: var(--wrapper-bg);
+  box-shadow: 0 0 0 3px rgba(0, 52, 107, 0.1);
+}
+
+/* زر الحظر الديناميكي */
+.modern-settings .dynamic-block-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px; /* توحيد الحواف */
+  background: var(--btn-exit-bg); 
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(165, 1, 1, 0.2);
+  box-sizing: border-box;
+}
+
+/* تأثير الـ Hover والـ Active */
+.modern-settings .dynamic-block-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15); 
+  background: red;
+  box-shadow: 0 6px 20px rgba(165, 1, 1, 0.35);
+}
+
+.modern-settings .dynamic-block-btn:active {
+  transform: translateY(0) scaleX(0.8);
+  filter: brightness(0.95);
+}
+
+
+/* /// ==================================================================================================== // */
+
+.admin-selector-box {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 30px;
+  justify-content: space-evenly;
+  background: var(--control-group-bg, #f1f5f9);
+  padding:10px 4px;
+  border-radius: 18px;
+  margin-bottom: 15px;
+  border: 2px solid var(--btn-exit-bg);
+}
+.selector-option {
+  flex: 1 ;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+.selector-option input {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+.selector-option span {
+  display: block;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--text-secondary);
+  border-radius: 16px;
+  transition: var(--transition);
+}
+.selector-option input:checked + span {
+  border: 2px solid var(--btn-exit-bg);
+  background: var(--box-shadow);
+  color: var(--btn-exit-bg);
+  box-shadow: 0 2px 5px rgba(255, 0, 0, 0.05);
+}
+
+
+
+.admin-zone-box {
+  background: rgba(239, 68, 68, 0.08); /* خلفية حمراء خفيفة جداً تحذيرية */
+  border: 1px dashed #ef4444;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+.admin-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ef4444;
+  margin-bottom: 5px;
+}
+.admin-header h3 { margin: 0; font-size: 16px; }
+.admin-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+
+/* حاوية القائمة */
+.restrictions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+/* العنصر الفردي */  
+.restriction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: var(--border-color, #f8f9fa); /* اللون الافتراضي غير المفعل */
+  border: 1px solid var(--border-color, #e0e0e0);
+  transition: all 0.25s ease;
+}
+
+/* 🚨 الشكل عندما يكون القيد (مفعل/مضاء) */
+.restriction-item.active-restrict {
+  background: rgba(239, 68, 68, 0.12) !important; /* خلفية حمراء خفيفة */
+  border-color: #ef4444;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.05);
+}
+
+.restrict-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main, #333);
+}
+
+.restriction-item.active-restrict .restrict-label {
+  color: #dc2626; /* تلوين النص بالأحمر عند التفعيل */
+}
+
+/* 🎛️ تصميم الـ Switch الذكي */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: .3s;
+  border-radius: 24px;
+}
+
+.switch-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+/* عند تشغيل السويتش */
+.toggle-switch input:checked + .switch-slider {
+  background-color: #ef4444; /* لون التفعيل الأدمن أحمر */
+}
+
+.toggle-switch input:checked + .switch-slider:before {
+  transform: translateX(22px);
+}
+
+
+.input-group.duration-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+/* تصميم العنوان (Label) */
+.input-group.duration-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main, #333);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* النص الاختياري داخل العنوان */
+.input-group.duration-group label .optional {
+  font-size: 11px;
+  color: var(--text-muted, #888);
+  font-weight: normal;
+}
+
+/* 🌟 التصميم العصري لحقل الـ datetime-local */
+.input-group.duration-group input[type="datetime-local"] {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--text-main, #333);
+  background: var(--border-color, #ffffff);
+  border: 2px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* ===================================  Modal Content Post View Part =======================================*/
+
+/* ======================================= MODERN POST VIEW MODAL ========================================= */
+
+.post-view-modal {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  max-width: 1000px;
+  width: 100%;
+  height: 90%;
+  margin: 0;
+  background: var(--wrapper-bg);
+  gap: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* LEFT SIDE - IMAGE */
+.post-view-modal .media-column {
+  flex: 1;
+  min-width: 200px;
+  background: var(--control-group-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 10px;
+}
+
+.post-view-modal .media-column .post-image {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* RIGHT SIDE - CONTENT */
+.post-view-modal .content-column {
+  flex: 0.6;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  background: var(--wrapper-bg);
+  overflow-y: auto; /* ✅ الـ scroll هنا لو احتياج */
+  max-height: 70vh;
+  padding: 0;
+}
+
+/* Owner Info */
+.post-view-modal .owner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.post-view-modal .owner-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--btn-submit-bg);
+}
+
+.post-view-modal .owner-details {
+  flex: 1;
+
+}
+
+.post-view-modal .owner-name {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.post-view-modal .owner-username {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Caption */
+.post-view-modal .caption {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.4;
+  background: var(--control-group-bg-light);
+  text-wrap: wrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Stats Row */
+.post-view-modal .stats-row {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.75rem 1.2rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--wrapper-bg);
+}
+
+.post-view-modal .stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.post-view-modal .stat-item i {
+  font-size: 1.1rem;
+}
+
+.post-view-modal .stat-item.likes i {
+  color: var(--text-main);
+}
+
+.post-view-modal .stat-item.comments i {
+  color: var(--text-main);
+}
+
+/* Comments Section */
+.post-view-modal .comments-section {
+  flex: 1;
+  padding: 0.75rem 1.2rem;
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.post-view-modal .comments-section .section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+/* Comment Item */
+.post-view-modal .comment-item {
+  display: flex;
+  gap: 10px;
+}
+
+.post-view-modal .comment-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-view-modal .comment-content {
+  flex: 1;
+}
+
+.post-view-modal .comment-user {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--text-main);
+}
+
+.post-view-modal .comment-text {
+  font-size: 0.8rem;
+  color: var(--text-main);
+  margin: 4px 0 2px;
+  line-height: 1.3;
+}
+
+.post-view-modal .comment-time {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+/* No Comments */
+.post-view-modal .no-comments {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* Add Comment */
+.post-view-modal .add-comment {
+  padding: 5px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  border-top: 1px solid var(--border-color);
+  background: var(--wrapper-bg);
+}
+
+.post-view-modal .comment-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 40px;
+  font-size: 0.85rem;
+  background: var(--control-group-bg);
+  color: var(--text-main);
+  resize: none;
+  transition: var(--transition);
+  box-sizing: border-box;
+  
+}
+.post-view-modal .comment-input::-webkit-scrollbar {
+  display: none;
+}
+.post-view-modal .comment-input:focus {
+  outline: none;
+  border-color: var(--btn-submit-bg);
+  background: var(--wrapper-bg);
+}
+
+.post-view-modal .submit-btn {
+  width: fit-content;
+  padding: 10px;
+  background: var(--btn-submit-bg);
+  color: white;
+  border: none;
+  border-radius: 40px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+/* الزر الأساسي المشترك لجميع الحالات */
+.action-profile-btn {
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+
+
+
+/* 1. حالة غير متابع (اللون الأزرق الرئيسي من هويتك) */
+.follow-btn {
+  background: var(--btn-submit-bg);
+}
+
+/* 2. حالة متابَع (اللون الأخضر المطلوب) */
+.followed-btn-green {
+  background: #2ea44f; /* لون أخضر جذاب ومتناسق */
+}
+
+/* 3. حالة تم إرسال الطلب (لون رمادي/أزرق هادئ) */
+.requested-btn {
+  background: #65676b;
+}
+
+/* 4. حالة الحظر أو التعطيل */
+.blocked-btn, .action-profile-btn:disabled {
+  background: #94a3b8;
+  opacity: 0.6;
+  cursor: not-allowed; /* تغيير شكل الماوس ليدل على التعطيل */
+}
+
+/* تأثير الـ Hover الذكي لجميع الأزرار النشطة */
+.action-profile-btn:not(:disabled):hover {
+  filter: brightness(1.15);
+}
+
+/* // -----------------------------------====   Post likes view   ====------------------------------------- // */
+/* حاوية القائمة بالكامل */
+/* حاوية القائمة بالكامل */
+.likers-modal-container {
+  width: 100%;
+  overflow-y: auto;
+}
+
+/* العنصر الخاص بكل مستخدم */
+.liker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--border-color); /* 🎨 استخدام لون الإطار الموحد */
+}
+
+.liker-item:last-child {
+  border-bottom: none;
+}
+
+/* القسم الأيسر: الصورة والنصوص */
+.liker-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* الصورة الشخصية للمتفاعل */
+.liker-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* حاوية النصوص */
+.liker-text-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.liker-name {
+  display: block;
+  font-size: 14px;
+  color: var(--text-main); /* 🎨 لون النص الرئيسي (يتغير في الليل والنهار) */
+}
+
+.liker-username {
+  font-size: 13px;
+  color: var(--text-secondary); /* 🎨 لون النص الثانوي الموحد */
+}
+
+/* زر عرض الحساب */
+.view-profile-btn {
+  background: var(--btn-submit-bg); /* 🎨 لون الزر الرئيسي الموحد لجهازك */
+  color: #ffffff; /* يظل أبيض دائماً لتباين ممتاز */
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition); /* 🎨 استخدام حركة الانتقال الناعمة الموحدة */
+}
+
+.view-profile-btn:hover {
+  filter: brightness(1.2); /* 🎨 يرفع الإضاءة تلقائياً بنسبة 20% عند الـ hover ليناسب الزر في الوضعين */
+}
+
+/* حالة عدم وجود تفاعلات */
+.no-likers {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-secondary); /* 🎨 لون النص الثانوي الموحد */
+}
+
+
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* ======================  Modal Content .. Password Check to Enter settings Section =======================*/
+
+
+.password-check-container {
+  display: flex ;
+  flex-direction: column ;
+  align-items: center ;
+  gap: 15px ;
+  padding: 10px 5px ;
+}
+
+.password-check-container .security-desc {
+  font-size: 14px ;
+  color: var(--text-main) ;
+  font-weight: 500 ;
+  margin: 0 ;
+}
+
+.password-check-container .modal-form-group {
+  display: flex ;
+  flex-direction: column ;
+  gap: 8px ;
+}
+
+.password-check-container .modal-input-pass {
+  padding: 12px 16px ;
+  border-radius: 25px ;
+  border: 1px solid var(--border-color) ;
+  background: transparent ;
+  color: var(--text-main) ;
+  text-align: center;
+  outline: none ;
+}
+
+.password-check-container .modal-btn-wrapper {
+  display: flex ;
+  justify-content: flex-end ;
+  margin-top: 10px ;
+}
+
+.password-check-container .modern-submit-btn {
+  padding: 10px 25px ;
+  border-radius: 25px ;
+}
+
+
+
+
+
+
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* //---------------------------------==============================------------------------------------ // */
+/* =============================  Modal Content .. Password Changer window  ================================*/
+
+
+
+.password-change-modal-container {
+  display: flex ;
+  flex-direction: column ;
+  gap: 16px ;
+  padding: 10px 5px ;
+  width: 100% ;
+  align-items: center ;
+  box-sizing: border-box;
+}
+
+.password-modal-step-form {
+  /* ملاحظة: لا تضع display flex هنا لكي لا يخرب الـ display: none للخطوة الثانية */
+  flex-direction: column ;
+  align-items: center;
+  gap: 16px ;
+  width: 100% ;
+  max-width: 320px ; /* يحافظ على حجم الحقول في منتصف المودال */
+}
+
+/* عندما تصبح الخطوة نشطة تظهر كـ Flex */
+#password-step-1 {
+  display: flex ;
+}
+
+.security-step-desc {
+  font-size: 13px ;
+  color: color-mix(in srgb, var(--text-main) 70%, transparent) ;
+  margin: 0 ;
+  text-align: center ;
+  line-height: 1.5 ;
+}
+
+.password-change-modal-container .form-group {
+  display: flex ;
+  flex-direction: column ;
+  align-items: center;
+  gap: 6px ;
+  width: 100% ;
+}
+
+.modal-field-label {
+  font-size: 12px ;
+  font-weight: 600 ;
+  box-sizing: border-box;
+  width: fit-content;
+  color: var(--text-main) ;
+  text-align: center ; /* توسيط العناوين لتتناسق مع الحقول */
+}
+
+.modal-input-field {
+  padding: 12px 16px ;
+  border-radius: 25px ;
+  border: 1px solid var(--border-color) ;
+  background: transparent ;
+  color: var(--text-main) ;
+  outline: none ;
+  text-align: center ; /* توسيط النص والـ placeholder */
+  width: 100% ;
+}
+
+.modal-input-field::placeholder {
+  text-align: center ;
+}
+
+.modal-btn-action-wrapper {
+  display: flex ;
+  justify-content: center ; /* توسيط أزرار الإرسال */
+  margin-top: 10px ;
+  width: 100% ;
+}
+
+.password-change-modal-container .modern-submit-btn {
+  padding: 11px 30px ;
+  border-radius: 25px ;
+}
